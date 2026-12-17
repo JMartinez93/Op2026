@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de cumplimiento: plan de mantenimiento de equipamiento de emergencia</title>
+<style>
+:root{--blk:#0b0b0b;--bur:#b30f15;--red:#f50000;--redl:#ffe6e6;--bg:#eeecec;--line:#d9d3d4;--mut:#6b6163}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 "Segoe UI",system-ui,Arial,sans-serif;color:var(--blk);background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+body:before{content:"";position:fixed;inset:-30px;z-index:-2;background:url(../assets/fondo.jpg) center 35%/cover;filter:blur(5px) saturate(1.1)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,8,8,.5),rgba(120,6,12,.78))}
+header{position:relative;overflow:hidden;color:#fff;padding:12px 26px;display:flex;gap:22px;align-items:center;border-bottom:4px solid var(--red);background:linear-gradient(90deg,#fff 0,#fff 150px,var(--bur) 440px,var(--blk) 100%)}
+header:before{content:"";position:absolute;inset:0;background:url(../assets/logo.png) 58% center/auto 330% no-repeat;filter:blur(7px);opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 50%,transparent 96%);mask-image:linear-gradient(90deg,transparent 12%,#000 50%,transparent 96%)}
+header>*{position:relative}
+header img{height:84px;width:auto;display:block;cursor:pointer;transition:transform .2s}header img:hover{transform:scale(1.05)}
+.hd{display:flex;flex-direction:column;gap:8px;min-width:0}
+header b{font:700 20px/1.2 Georgia,serif;text-shadow:0 1px 8px #000a}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#f6e6e7;padding:6px 11px;border-radius:5px;cursor:pointer;font:inherit;font-size:14px;transition:.18s}
+nav button:hover{background:#ffffff2b}
+nav button[aria-current=true]{background:var(--red);color:#fff;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{flex:1;padding:26px 22px;max-width:1160px;width:100%;margin:0 auto}
+section{display:none}section.on{display:block}
+section>h1,section>h2{font:700 clamp(28px,4vw,36px)/1.15 Georgia,serif;color:#fff;margin:0 0 6px;text-shadow:0 1px 8px #000a}
+section>h1:after,section>h2:after{content:"";display:block;width:64px;height:4px;background:var(--red);margin-top:8px;border-radius:2px}
+section>h3,section>p.meta{color:#fff;text-shadow:0 1px 8px #000a}
+h3{font-size:16px;margin:0 0 6px}
+.sub{color:#eadfe0;margin:0 0 20px;max-width:72ch;text-shadow:0 1px 6px #0009}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;box-shadow:0 1px 3px #0002;border:1px solid var(--line);border-top:4px solid var(--bur);border-radius:6px;padding:14px 16px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid transparent}
+.tec{background:var(--blk);color:#fff}.com{background:var(--bur);color:#fff}.gap{background:var(--redl);color:var(--bur);border-color:var(--red)}.pend{background:#e3dfdf;color:var(--mut)}
+.chip.grn{background:#e2f5e9;color:#127a3d;border-color:#127a3d}
+.ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--bur),var(--red));display:grid;place-items:center;flex:none;box-shadow:0 4px 10px #b30f1566}
+.ic svg{width:23px;height:23px;fill:#fff}
+.eh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.eh h3{margin:0 0 2px}
+.tile{position:relative;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:transform .22s,box-shadow .22s,border-color .22s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 14px 28px #0007;border-top-color:var(--red)}
+.tile:active{transform:translateY(-1px) scale(.99)}
+.go{margin-top:10px;font-weight:600;color:var(--bur);font-size:14px}.go span{display:inline-block;transition:transform .22s}.tile:hover .go span{transform:translateX(6px)}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.quick button{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:8px 10px 8px 18px;font:inherit;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+.quick button:hover{background:#fff;color:var(--bur);transform:translateY(-2px);box-shadow:0 8px 18px #0006}
+.quick button:active{transform:scale(.96)}
+.quick b{background:var(--red);color:#fff;border-radius:99px;font-size:12.5px;padding:2px 10px}.quick button:hover b{background:var(--bur)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:linear-gradient(115deg,#fff 62%,#fbe3e4);box-shadow:0 10px 30px #0005;border-left:8px solid var(--red);border-radius:6px;padding:22px 26px;margin-bottom:18px}
+.ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px #0004}
+.ring div{width:132px;height:132px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:700 38px Georgia,serif;line-height:1}
+.ring small{display:block;font:500 12px "Segoe UI",sans-serif;color:var(--mut);margin-top:4px}
+.lg{display:grid;gap:8px;margin:12px 0 0;font-size:14.5px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px}
+.kpi{border-left:3px solid var(--bur);padding-left:10px}.kpi strong{font:700 24px Georgia,serif;display:block}.kpi span{color:var(--mut);font-size:13.5px}
+.seg{display:flex;gap:3px;margin:8px 0}.seg i{flex:1;height:10px;border-radius:2px;background:#ddd;transform-origin:left;animation:grow .7s .3s backwards}
+.seg i.tec{background:var(--blk)}.seg i.com{background:var(--bur)}.seg i.gap{background:repeating-linear-gradient(135deg,var(--red) 0 4px,#f2a2aa 4px 7px)}
+.bar{height:6px;background:#e3dfdf;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--bur)}
+.meta{color:var(--mut);font-size:14px}
+.lnk{display:inline-block;margin:8px 6px 0 0;padding:6px 12px;border-radius:5px;background:var(--bur);color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:.2s;box-shadow:0 2px 6px #0003}
+.lnk:after{content:" →";display:inline-block;transition:transform .2s}.lnk:hover{background:var(--red);transform:translateY(-2px);box-shadow:0 8px 16px #0004}.lnk:hover:after{transform:translateX(4px)}.lnk:active{transform:scale(.97)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--blk);transition:.18s}
+.chips button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--red);box-shadow:0 4px 10px #0004}
+.chips button[aria-pressed=true]{background:var(--bur);color:#fff;border-color:var(--bur)}.chips button:disabled{color:#a79d9f;background:#e7e3e3}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px #0002}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--blk);color:#fff;font-size:13.5px}tr:last-child td{border-bottom:0}
+.mx td,.mx th{text-align:center;padding:7px 4px;font-size:13.5px}.mx td:first-child,.mx th:first-child{text-align:left;padding-left:12px;min-width:190px}.mx .now{background:#fbe3e4}.mx th.now{background:var(--red)}
+.cell{display:inline-block;width:28px;height:28px;line-height:26px;border-radius:50%;font-weight:700;text-decoration:none;border:1px solid transparent}
+a.cell.tec{background:var(--blk);color:#fff}a.cell.com{background:var(--bur);color:#fff}.cell.pend{background:#e3dfdf;color:var(--mut)}
+a.cell:hover{transform:scale(1.15)}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.two>div>h3{color:#fff;text-shadow:0 1px 8px #000a;font-size:19px}
+.ev{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blk);border-radius:6px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 3px #0002}
+.ebtn{text-decoration:none;cursor:pointer;transition:.18s;display:inline-block}.ebtn:hover{transform:translateY(-2px);box-shadow:0 5px 12px #0004;filter:brightness(1.2)}
+.evl{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:13.5px}.evl a{color:var(--bur);font-weight:600}.evl a:hover{color:var(--red)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:10px 22px;background:var(--blk);color:#c9bcbe}
+.foot button{border:1px solid #6b6163;background:none;color:#fff;padding:7px 16px;border-radius:99px;font:inherit;cursor:pointer;transition:.2s}
+.foot button:hover:not(:disabled){background:var(--red);border-color:var(--red);transform:translateY(-1px)}.foot button:disabled{opacity:.3;cursor:default}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes grow{from{transform:scaleX(0)}}
+section.on>*{animation:up .5s backwards}section.on>*:nth-child(2){animation-delay:.07s}section.on>*:nth-child(3){animation-delay:.14s}section.on>*:nth-child(4){animation-delay:.21s}
+.grid>*{animation:up .5s backwards}.grid>*:nth-child(2){animation-delay:.08s}.grid>*:nth-child(3){animation-delay:.16s}.grid>*:nth-child(4){animation-delay:.24s}.grid>*:nth-child(5){animation-delay:.32s}.grid>*:nth-child(6){animation-delay:.4s}
+.ring{animation:pop .9s cubic-bezier(.2,.8,.2,1) backwards}
+@media(max-width:640px){.hero{grid-template-columns:1fr;justify-items:center}header{padding:10px 14px;gap:12px}header img{height:60px}header b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="../assets/header.css"><link rel="stylesheet" href="../assets/light.css"></head><body>
+<div class="uh"><div class="uhd"><img src="../assets/logo-umax.png" alt="UMAX Universidad María Auxiliadora"><div><h1>PLAN DE MANTENIMIENTO</h1><p>Equipamiento de emergencia · Panel de cumplimiento 2026</p><nav id="nav"></nav></div></div><div class="us"><a href="../index.html">Inicio</a><a href="syso.html">1 · Seguridad y Salud Ocupacional</a><a href="plan.html" class="on">2 · Plan de mantenimiento</a><a href="sucesos.html">3 · Sucesos</a><a href="llaves.html">4 · Inventario de llaves</a></div></div>
+<main id="m"></main>
+<div class="foot"><button id="pv">Anterior</button><span id="pg"></span><button id="nx">Siguiente</button></div>
+<script>
+const CORTE=new Date(2026,10,10),B='../Informes/',MS=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],MESES_DEBIDOS=9;
+const f=s=>s.split('-').reverse().join('/'),dd=s=>Math.round((new Date(s+'T00:00:00')-CORTE)/864e5);
+const L={tec:'Informe técnico',com:'Comprobante comercial',gap:'Sin comprobante'};
+const P=[
+{n:'Detección de incendio DSC',fr:'Trimestral',u:'2026-10-10',p:'2027-01-10',v:'Protek',c:'Bajo contrato anual vigente',lv:'tec',go:3,seg:['tec','tec','tec','tec'],txt:'4 de 4 trimestres con informe'},
+{n:'Detección de incendio INIM',fr:'Trimestral',u:'2026-10-10',p:'2027-01-10',v:'Protek',c:'Bajo contrato anual vigente',lv:'tec',go:3,seg:['tec','tec','tec','tec'],txt:'4 de 4 trimestres con informe'},
+{n:'Hidráulica - Agua contra incendio',fr:'Anual',u:'2026-06-30',p:'2027-06-30',v:'Altha Ingeniería',c:'Bajo contrato anual vigente',lv:'tec',go:4,seg:['tec','tec','tec','tec','tec','tec','tec','tec','tec'],txt:'Informe anual 1 de 1. Control mensual 9 de 9 (desde febrero)'},
+{n:'Extintores',fr:'Anual',u:'2026-02-27',p:'2027-02-01',v:'Fire masters',c:'Presupuesto - Aprobación',lv:'com',go:5,seg:['com'],txt:'Orden de compra y 2 facturas'},
+{n:'Mangueras de incendio',fr:'Anual',u:'2026-10-13',p:'2027-10-13',v:'Regimiento 8',c:'Presupuesto - Aprobación',lv:'com',go:5,seg:['com'],txt:'Factura 005-001-0043504'},
+{n:'DEA',fr:'Anual',u:'2026-07-24',p:'2027-07-24',v:'In Situ',c:'Presupuesto - Aprobación',lv:'com',go:5,seg:['com'],txt:'Orden de compra A 6881 (falta informe)'}];
+const IC={f:'<svg viewBox="0 0 24 24"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.5-2.5-1-3.5 3 2 5 4.5 5 8a7 7 0 0 1-14 0c0-5 4-7 7-13.5z"/></svg>',d:'<svg viewBox="0 0 24 24"><path d="M12 2s7 7.5 7 12.5a7 7 0 0 1-14 0C5 9.5 12 2 12 2z"/></svg>',e:'<svg viewBox="0 0 24 24"><path d="M9 2h5l3 2v2h-3v2.2A4.500 4.500 0 0 1 17 12v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9a4.5 4.5 0 0 1 3-4.2V6H9z"/></svg>',h:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-3a6 6 0 1 1-6-6zm0 5a4 4 0 1 0 4 4h-2.5a1.5 1.5 0 1 1-1.5-1.5z"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>'};
+P.forEach((p,i)=>p.ic=['f','f','d','e','h','c'][i]);
+const T={DSC:{p:'1_Trimestral/DSC/DSC_T',r:[
+['2026-01-10','1_Enero','Todo operativo. Protek recomienda migrar al sistema direccionable INIM.'],
+['2026-04-10','2_Abril','Dos sensores sin funcionar (Bienestar Estudiantil y sala técnica piso 9). Baterías vencen el 21/09/2026.'],
+['2026-07-16','3_Julio','Servicio del 04 al 15/07. Se recomienda cambiar las baterías por vida útil cumplida.'],
+['2026-10-21','4_Octubre','Servicio del 10/10 (el encabezado indica 21/10). Baterías instaladas el 19/09/2026, filtros limpiados, todo operativo.']]},
+INIM:{p:'1_Trimestral/INIM/INIM_T',r:[
+['2026-01-10','1_Enero','Todo operativo. Ascensores, presurización y molinetes responden a la alarma.'],
+['2026-04-10','2_Abril','Solo un molinete se acciona con la alarma. Se reemplazó un sensor (punto 016, lazo 2). Recomienda cambiar 4 baterías.'],
+['2026-07-16','3_Julio','Todo operativo. Sensibilidad ajustada en lazo 2. Baterías sin etiqueta; recomienda cambiarlas.'],
+['2026-10-21','4_Octubre','Servicio del 10/10. Puntos 29, 30 y 31 del piso 1 en falla por remodelación; hay que reinstalarlos. Resto operativo.']]}};
+const HM={1:['2026-02-28','02_Febrero','Sistema despresurizado a pedido de la contratante; lecturas tomadas antes.'],
+2:['2026-03-10','03_Marzo','Pérdida de agua en unión doble, piso 3 (sala técnica).'],
+3:['2026-04-26','04_Abril','Piso 9: manómetro con falla, se recomienda reemplazo. Piso 10 sin lectura.'],
+4:['2026-05-30','05_Mayo','Incluye informe semestral (UMAX y CEMA) y checklist de 36 BIE. BIE 22 y 28 con manguera perforada; BIE 23 no cierra. Red del piso 6 fuera de servicio.'],
+5:['2026-06-27','06_Junio','Lecturas sin observaciones.'],6:['2026-07-25','07_Julio','Lecturas sin observaciones.'],
+7:['2026-08-29','08_Agosto','Piso 8 fuera de servicio por falla en válvula de purga.'],
+8:['2026-09-26','09_Septiembre','Se reemplazó la válvula de purga de la sala técnica del nivel 8.'],
+9:['2026-10-31','10_Octubre','Registro fotográfico de manómetros por nivel y de la sala de bombas. Observación: todo el sistema operativo a la fecha. Firmado por la Ing. Cecilia Palacios.']};
+const A=[
+{n:'Hidráulica - Agua contra incendio',v:'Altha Ingeniería',lv:'tec',d:'Informe semestral y checklist del 30/05/2026: bombas, tablero, tanque y 36 BIE.',w:'',href:'3_Anual/Hidraulica/Informe_semestral_y_checklist_30-05-2026.pdf',t:'Abrir informe'},
+{n:'Extintores',v:'Fire masters',lv:'com',d:'Orden de compra A 6315 del 29/01/2026 (104 extintores) y dos facturas de Fire Masters: 001-001-0015208 y 001-001-0015368.',w:'',href:'3_Anual/Extintores/OC_A6315_Fire_Masters_29-01-2026.pdf',t:'Abrir orden de compra',more:[['Abrir factura','3_Anual/Extintores/Factura_001-001-0015208_24-02-2026.pdf'],['Abrir factura','3_Anual/Extintores/Factura_001-001-0015368_04-03-2026.pdf']]},
+{n:'Mangueras de incendio',v:'Regimiento 8',lv:'com',d:'Factura del 13/10/2026: mantenimiento de 36 mangueras de 1½", 4 mandrilados y 4 aros. Total Gs 3.284.000.',w:'',href:'3_Anual/Mangueras/Factura_Regimiento8_13-10-2026.jpeg',t:'Abrir factura'},
+{n:'DEA',v:'In Situ',lv:'com',d:'Orden de compra A 6881 del 20/07/2026: parches y 20 baterías Zoll. Total Gs 5.415.000.',w:'',href:'3_Anual/DEA/OC_A6881_In_Situ_20-07-2026.pdf',t:'Abrir orden de compra'}];
+const FL=[T.DSC.r.map((r,i)=>['T'+(i+1),`1_Trimestral/DSC/DSC_T${r[1]}.pdf`]),T.INIM.r.map((r,i)=>['T'+(i+1),`1_Trimestral/INIM/INIM_T${r[1]}.pdf`]),[['Informe',A[0].href]],[['Orden de compra',A[1].href],['Factura',A[1].more[0][1]],['Factura',A[1].more[1][1]]],[['Factura',A[2].href]],[['Orden de compra',A[3].href]]];
+const evid=p=>{const fl=FL[P.indexOf(p)],l=fl[fl.length-1];return `<a class="chip ${p.lv} ebtn" href="${B}${l[1]}" target="_blank" rel="noopener" title="Abrir ${l[0]}">${L[p.lv]} ↗</a>${fl.length>1||p.go==4?`<div class="evl">${fl.length>1?fl.map(x=>`<a href="${B}${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(''):''}${p.go==4?'<a href="#" onclick="go(4);return false">Controles mensuales</a>':''}</div>`:''}`};
+const lnk=(h,t)=>`<a class="lnk" href="${B}${h}" target="_blank" rel="noopener">${t}</a>`;
+const chip=l=>`<span class="chip ${l}">${L[l]}</span>`;
+const dias=p=>{const d=dd(p);return d<0?`<span class="chip gap">Vencido hace ${-d} días</span>`:`Faltan ${d} días`};
+const HC=[...[1,2,3,4,5,6,7,8,9].map(m=>[m,'tec',`2_Mensual_Hidraulico/${HM[m][1]}.pdf`]),[10,'pend']],HA=[[4,'tec',A[0].href]];
+let cur=0,flt='Todos',mes=9;
+const S=[
+['Panel',()=>{const nm=Object.keys(HM).length,tec=T.DSC.r.length+T.INIM.r.length+1+nm,com=3,due=T.DSC.r.length+T.INIM.r.length+1+MESES_DEBIDOS+com,gp=due-tec-com,pc=x=>(x/due*100).toFixed(1),a=pc(tec),b=(+a+ +pc(com)).toFixed(1),pct=Math.round((tec+com)/due*100);
+const nx=[...P].sort((x,y)=>dd(x.p)-dd(y.p));
+const q=[['Plan',1,P.length+' equipos'],['Cronograma',2,'12 meses'],['Trimestral',3,'8 informes'],['Mensual',4,nm+' de '+MESES_DEBIDOS],['Anual',5,'4 documentos']];
+return `<h1>Panel de cumplimiento 2026</h1><p class="sub">Información al ${f('2026-11-10')}. Elegí una sección o tocá un equipo para ver el detalle y abrir su informe.</p>
+<div class="quick">${q.map(x=>`<button onclick="go(${x[1]})">${x[0]}<b>${x[2]}</b></button>`).join('')}</div>
+<div class="hero"><div class="ring" style="background:conic-gradient(var(--blk) 0 ${a}%,var(--bur) ${a}% ${b}%,var(--red) ${b}% 100%)"><div><span class="pct" data-v="${pct}">${pct}%</span><small>con evidencia</small></div></div>
+<div><h3>${tec+com} de ${due} controles programados tienen evidencia</h3><div class="lg"><span><i style="background:var(--blk)"></i>${tec} con informe técnico</span><span><i style="background:var(--bur)"></i>${com} con comprobante comercial (orden de compra o factura)</span>${gp?`<span><i style="background:var(--red)"></i>${gp} sin comprobante</span>`:''}</div>
+<div class="kpis"><div class="kpi"><strong>6 de 6</strong><span>cumplidos según planilla</span></div><div class="kpi"><strong>8 de 8</strong><span>informes trimestrales</span></div><div class="kpi"><strong>${nm} de ${MESES_DEBIDOS}</strong><span>controles mensuales</span></div><div class="kpi"><strong>${FL.flat().length+nm}</strong><span>documentos enlazados</span></div></div></div></div>
+<div class="grid">${P.map(p=>`<button class="card tile" onclick="go(${p.go})"><div class="eh"><span class="ic">${IC[p.ic]}</span><div><h3>${p.n}</h3><div class="meta">${p.fr}, a cargo de ${p.v}</div></div></div><div class="seg">${p.seg.map(s=>`<i class="${s}"></i>`).join('')}</div><div class="meta">${p.txt}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px">${chip(p.lv)}<span class="meta">Próximo: ${f(p.p)}</span></div><div class="go">Ver detalle <span>→</span></div></button>`).join('')}</div>
+<div class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+<div class="card"><h3>Próximos vencimientos</h3>${nx.map(p=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${p.n}</span><b>${f(p.p)}</b></div><div class="bar"><i style="width:${Math.max(4,100-Math.min(100,dd(p.p)/3.65))}%"></i></div><span class="meta">${dias(p.p)}</span></div>`).join('')}</div>
+<button class="card tile" onclick="go(4)"><h3>Control mensual de presión, 2026</h3><div class="seg" style="gap:4px">${MS.map((m,i)=>`<i class="${HM[i]?'tec':''}" title="${m}" style="height:26px"></i>`).join('')}</div><div class="meta" style="display:flex;justify-content:space-between">${MS.map(m=>`<span>${m[0]}</span>`).join('')}</div><p class="meta">Negro: con informe. Gris: sin control programado (enero), mes en curso o pendiente. El control mensual se cuenta desde febrero.</p><div class="go">Ver detalle <span>→</span></div></button></div>`}],
+['Plan',()=>`<h2>Plan de mantenimiento</h2><p class="sub">Datos de la planilla Plan_de_mantenimiento_2026.xlsx.</p>
+<div class="chips">${['Todos','Trimestral','Anual'].map(x=>`<button aria-pressed="${flt==x}" onclick="flt='${x}';draw()">${x}</button>`).join('')}</div>
+<div class="tw"><table><tr><th>Equipo/Sistema</th><th>Frecuencia de mantenimiento</th><th>Fecha de ultimo mantenimiento</th><th>Fecha estimada de proximo mantenimiento</th><th>Proveedor a cargo</th><th>Condicion</th><th>Cumplido</th><th>Evidencia</th></tr>
+${P.filter(p=>flt=='Todos'||p.fr==flt).map(p=>`<tr><td><b>${p.n}</b></td><td>${p.fr}</td><td>${f(p.u)}</td><td>${f(p.p)}<br><span class="meta">${dias(p.p)}</span></td><td>${p.v}</td><td>${p.c}</td><td><span class="chip grn">✓ Sí</span></td><td>${evid(p)}</td></tr>`).join('')}</table></div>`],
+['Cronograma',()=>{const rows=[['DSC (trimestral)',[0,3,6,9].map((m,i)=>[m,'tec',FL[0][i][1]])],['INIM (trimestral)',[0,3,6,9].map((m,i)=>[m,'tec',FL[1][i][1]])],
+['Hidráulica, control mensual',HC],
+['Hidráulica, inspección anual',HA],['Extintores',[[1,'com',FL[3][1][1]]]],['Mangueras',[[9,'com',A[2].href]]],['DEA',[[6,'com',A[3].href]]]];
+const sym={tec:'✓',com:'✓',pend:'…'};
+return `<h2>Cronograma 2026</h2><p class="sub">Cada círculo con marca abre el informe o comprobante de ese mes.</p>
+<div class="tw"><table class="mx"><tr><th>Equipo</th>${MS.map((m,i)=>`<th class="${i==10?'now':''}">${m}</th>`).join('')}</tr>
+${rows.map(r=>`<tr><td><b>${r[0]}</b></td>${MS.map((m,i)=>{const e=r[1].find(x=>x[0]==i);return `<td class="${i==10?'now':''}">${e?(e[2]?`<a class="cell ${e[1]}" href="${B}${e[2]}" target="_blank" rel="noopener" title="Abrir">${sym[e[1]]}</a>`:`<span class="cell ${e[1]}" title="Mes en curso">${sym[e[1]]}</span>`):''}</td>`}).join('')}</tr>`).join('')}</table></div>
+<p class="meta"><span class="chip tec">✓</span> informe técnico &nbsp; <span class="chip com">✓</span> comprobante comercial &nbsp; <span class="chip pend">…</span> mes en curso</p>`}],
+['Trimestral',()=>`<h2>Detección de incendio, informes trimestrales</h2><p class="sub">Proveedor: Protek, bajo contrato anual vigente. Próximo servicio estimado: ${f('2027-01-10')}.</p>
+<div class="two">${Object.keys(T).map(k=>`<div><h3>Central ${k}</h3>${T[k].r.map((r,i)=>`<div class="ev"><b>Trimestre ${i+1}, ${f(r[0])}</b><div class="meta" style="color:var(--blk)">${r[2]}</div>${lnk(T[k].p+r[1]+'.pdf','Abrir informe')}</div>`).join('')}</div>`).join('')}</div>`],
+['Mensual',()=>{const d=HM[mes],sym={tec:'✓',pend:'…'},act=[['Inspección anual del sistema con entrega de informe','Anual',HA],['Comprobación mensual de presión en red PCI','Mensual',HC],['Activación semestral de válvulas de fin de línea de rociadores','Semestral',[]],['Puesta en marcha mensual de bombas (15 min en BIE más desfavorable)','Mensual',[]]];
+return `<h2>Hidráulica, control mensual de presión</h2><p class="sub">Proveedor: Altha Ingeniería. El control mensual se realiza desde febrero. Elegí un mes para ver su informe.</p>
+<div class="chips">${MS.map((m,i)=>`<button aria-pressed="${mes==i}" ${HM[i]?'':'disabled'} onclick="mes=${i};draw()">${m}</button>`).join('')}</div>
+<div class="card" style="margin-bottom:20px">${d?`<h3>${MS[mes]}, informe del ${f(d[0])}</h3><p>${d[2]}</p>${lnk('2_Mensual_Hidraulico/'+d[1]+'.pdf','Abrir informe')}`:`<h3>${MS[mes]}</h3><p>No hay informe de este mes en la carpeta.</p>${chip('gap')}`}</div>
+<h3>Actividades de la frecuencia de intervención</h3><div class="tw"><table class="mx"><tr><th>Actividad</th><th>Frecuencia</th>${MS.map((m,i)=>`<th class="${i==10?'now':''}">${m}</th>`).join('')}</tr>${act.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td>${MS.map((m,i)=>{const e=a[2].find(x=>x[0]==i);return `<td class="${i==10?'now':''}">${e?(e[2]?`<a class="cell ${e[1]}" href="${B}${e[2]}" target="_blank" rel="noopener" title="Abrir">${sym[e[1]]}</a>`:`<span class="cell ${e[1]}" title="Mes en curso">${sym[e[1]]}</span>`):''}</td>`}).join('')}</tr>`).join('')}</table></div>`}],
+['Anual',()=>`<h2>Mantenimientos anuales</h2><p class="sub">Informes y comprobantes por equipo.</p><div class="grid">${A.map(a=>`<div class="card"><h3>${a.n}</h3><div class="meta">Proveedor: ${a.v}</div><p>${a.d}</p>${chip(a.lv)}<p class="meta" style="margin:8px 0 0">${a.w}</p>${lnk(a.href,a.t)}${(a.more||[]).map(m=>lnk(m[1],m[0])).join('')}</div>`).join('')}</div>`]];
+function draw(){document.getElementById('m').innerHTML=S.map((s,i)=>`<section class="${i==cur?'on':''}">${i==cur?s[1]():''}</section>`).join('');
+document.getElementById('nav').innerHTML=S.map((s,i)=>`<button ${i==cur?'aria-current="true"':''} onclick="go(${i})">${s[0]}</button>`).join('');
+pv.disabled=cur==0;nx.disabled=cur==S.length-1;pg.textContent=`${cur+1} de ${S.length}`;history.replaceState(null,'','#'+(cur+1));
+const el=document.querySelector('.pct');if(el&&typeof requestAnimationFrame=='function'){const t=+el.dataset.v;let s0=null;const st=ts=>{s0=s0||ts;const k=Math.min(1,(ts-s0)/900);el.firstChild.nodeValue=Math.round(t*k)+'%';if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));draw();scrollTo(0,0)}
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1);if(e.key=='f'&&!document.fullscreenElement)document.documentElement.requestFullscreen();});
+cur=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));draw();
+</script><a id="umaPill" href="../index.html">☰ Menú principal</a></body></html>

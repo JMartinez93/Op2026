@@ -1,0 +1,7 @@
+body{background:#f3f1f1!important}
+body:before,body:after{display:none!important}
+main>h1,main>.sec,main section>h1,main section>h2,main section>h3,main section>p.meta,main .two>div>h3{color:#141414!important;text-shadow:none!important}
+main .sub{color:#6b6163!important;text-shadow:none!important}
+main .quick button{background:#fff!important;color:#141414!important;border:1px solid #e4dcdc!important;backdrop-filter:none!important}
+main .quick button:hover{background:#8a0f1a!important;color:#fff!important}
+main .quick b{background:#8a0f1a!important}
